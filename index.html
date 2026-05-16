@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>من سيتفوق بالاختبار النهائي؟</title>
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --neon-blue: #099fff;
+            --neon-gold: #ffdf00;
+            --dark-bg: #0a0a16;
+            --panel-bg: rgba(16, 16, 36, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 15px;
+            background-image: radial-gradient(circle, #1a0b2e 0%, #050510 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Cyberpunk Grid Background Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(188, 19, 254, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(188, 19, 254, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            gap: 20px;
+        }
+
+        header {
+            grid-column: 1 / -1;
+            text-align: center;
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 15px var(--neon-purple);
+            background: var(--panel-bg);
+            padding: 15px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .title-ar {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+            margin: 0;
+        }
+
+        .title-en {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--neon-gold);
+            text-shadow: 0 0 10px var(--neon-gold);
+            margin: 5px 0 0 0;
+        }
+
+        .left-sidebar {
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px rgba(9, 159, 255, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .warning-panel {
+            border: 1px solid #ff3333;
+            background: rgba(255, 51, 51, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            text-align: center;
+            color: #ff9999;
+            box-shadow: 0 0 8px #ff3333;
+            width: 100%;
+        }
+
+        .main-arena {
+            background: var(--panel-bg);
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .lifelines {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lifeline-btn {
+            background: #050510;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--neon-blue);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .lifeline-btn:hover, .lifeline-btn:active {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .quiz-box {
+            text-align: center;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .question-text {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            margin-bottom: 25px;
+            border-bottom: 1px dashed var(--neon-purple);
+            padding-bottom: 15px;
+            color: #099fff;
+            text-shadow: 0 0 5px rgba(9,159,255,0.5);
+            line-height: 1.4;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* Start Button Styling */
+        .start-btn {
+            grid-column: 1 / -1;
+            background: var(--neon-blue);
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 15px;
+            font-size: 1.3rem;
+            border-radius: 30px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 0 15px var(--neon-blue);
+            transition: transform 0.2s;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        .answer-btn {
+            background: rgba(20, 20, 45, 0.9);
+            border: 1px solid var(--neon-purple);
+            color: #fff;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            text-align: right;
+            padding-right: 25px;
+            transition: all 0.2s;
+            position: relative;
+            font-family: inherit;
+        }
+
+        .answer-btn:hover, .answer-btn:active {
+            border-color: var(--neon-gold);
+            box-shadow: 0 0 15px var(--neon-gold);
+            background: rgba(35, 35, 70, 0.9);
+        }
+
+        .answer-btn::before {
+            content: attr(data-letter) " : ";
+            color: var(--neon-gold);
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .right-sidebar {
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-gold);
+            box-shadow: 0 0 10px rgba(255, 223, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 10px;
+        }
+
+        .ladder-level {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            font-size: 0.95rem;
+            color: #888;
+            border-radius: 4px;
+        }
+
+        .ladder-level.active {
+            color: #000;
+            background: var(--neon-gold);
+            font-weight: bold;
+            box-shadow: 0 0 12px var(--neon-gold);
+        }
+
+        .ladder-level.safe {
+            color: var(--neon-blue);
+        }
+
+        footer {
+            grid-column: 1 / -1;
+            background: rgba(10, 10, 25, 0.9);
+            border: 1px solid var(--neon-purple);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 -5px 15px rgba(188, 19, 254, 0.1);
+        }
+
+        .school-title {
+            color: var(--neon-blue);
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .teacher-credit {
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--neon-gold);
+        }
+
+        @media (max-width: 850px) {
+            .container { 
+                grid-template-columns: 1fr; 
+                gap: 15px;
+            }
+            .left-sidebar { order: 3; }
+            .right-sidebar { order: 2; flex-direction: column-reverse; }
+            .main-arena { order: 1; }
+            .answers-grid { grid-template-columns: 1fr; }
+            footer { flex-direction: column; text-align: center; justify-content: center; }
+            .teacher-credit { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="title-ar">من سيتفوق بالاختبار النهائي؟</h1>
+        <h2 class="title-en">WHO WANTS TO GET FULL MARK?</h2>
+        <p style="color: #099fff; margin: 5px 0 0 0; font-size: clamp(0.9rem, 2vw, 1rem);">قواعد اللغة الإنجليزية: Present Perfect (ever, never, just, yet, already)</p>
+    </header>
+
+    <div class="left-sidebar">
+        <div class="warning-panel">
+            ⚠️ <strong>تنبيه الخطر:</strong><br>
+            اعتمد على شرح المعلم المسبق. أجب بشكل صحيح لتنجو وتتفوق بالاختبار النهائي!
+        </div>
+        <div style="font-size: 0.9rem; color:#aaa; text-align:center;">
+            الصف الثامن الأساسي
+        </div>
+    </div>
+
+    <div class="main-arena">
+        <div class="lifelines">
+            <button class="lifeline-btn" onclick="use5050()" style="font-size: 1rem;">50:50</button>
+            <button class="lifeline-btn" onclick="alert('الجمهور يصوت لصالح الخيار الأقرب للقاعدة!')">👥</button>
+            <button class="lifeline-btn" onclick="alert('صديقك يخبرك: تذكر أن yet تأتي في نهاية النفي والسؤال!')">📞</button>
+        </div>
+
+        <div class="quiz-box" id="quiz-box">
+            <!-- الواجهة الافتتاحية بدلاً من التحميل التلقائي -->
+            <div class="question-text" id="question-field">هل أنت مستعد لاختبار معلوماتك؟</div>
+            <div class="answers-grid" id="answers-container">
+                <button class="start-btn" onclick="loadQuestion()">🚀 ابدأ الاختبار الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-sidebar" id="ladder">
+        <div class="ladder-level safe" data-level="6">6 ← الدرجة الكاملة 100</div>
+        <div class="ladder-level" data-level="5">5 ← النخبة 90</div>
+        <div class="ladder-level" data-level="4">4 ← المتميزين 80</div>
+        <div class="ladder-level safe" data-level="3">3 ← مستوى الأمان 70</div>
+        <div class="ladder-level" data-level="2">2 ← صعود المحارب 60</div>
+        <div class="ladder-level" data-level="1">1 ← البداية 50</div>
+    </div>
+
+    <footer>
+        <div class="school-title">🏫 مدرسة جبل طارق الأساسية</div>
+        <div class="teacher-credit">
+            إعداد المعلم: <strong>عبدالعزيز العنزي</strong><br>
+            <span style="font-size: 0.8rem; letter-spacing: 1px;">Abdulazeez Alenizey</span>
+        </div>
+    </footer>
+</div>
+
+<script>
+    var questions = [
+        {
+            q: "1. Have you ________ ridden a camel?",
+            options: ["ever", "never", "yet", "already"],
+            correct: 0
+        },
+        {
+            q: "2. I have ________ seen that movie before, it's amazing!",
+            options: ["yet", "already", "ever", "never"],
+            correct: 1
+        },
+        {
+            q: "3. She has ________ spoken to a famous person in her life.",
+            options: ["never", "yet", "ever", "just"],
+            correct: 0
+        },
+        {
+            q: "4. We haven't finished our English homework ________.",
+            options: ["already", "just", "yet", "ever"],
+            correct: 2
+        },
+        {
+            q: "5. Look! The teacher has ________ arrived in the classroom.",
+            options: ["yet", "just", "ever", "never"],
+            correct: 1
+        },
+        {
+            q: "6. Advanced: Has he finished the exam ________?",
+            options: ["already", "never", "ever", "yet"],
+            correct: 3
+        }
+    ];
+
+    var currentLevel = 0;
+
+    function loadQuestion() {
+        try {
+            var quizBox = document.getElementById('quiz-box');
+            var questionField = document.getElementById('question-field');
+            var container = document.getElementById('answers-container');
+            
+            if (!quizBox || !questionField || !container) return;
+
+            if (currentLevel >= questions.length) {
+                quizBox.innerHTML = "<h2 style='color:var(--neon-gold); font-size: 1.8rem; line-height: 1.5;'>🎉 مبروك!<br>تفوقت في الاختبار النهائي وحصلت على العلامة الكاملة 100/100!</h2>";
+                return;
+            }
+
+            var levels = document.querySelectorAll('.ladder-level');
+            for (var i = 0; i < levels.length; i++) {
+                levels[i].classList.remove('active');
+            }
+            
+            var activeLvl = document.querySelector('.ladder-level[data-level="' + (currentLevel + 1) + '"]');
+            if (activeLvl) {
+                activeLvl.classList.add('active');
+            }
+
+            var qData = questions[currentLevel];
+            questionField.innerText = qData.q;
+
+            container.innerHTML = '';
+            var letters = ['A', 'B', 'C', 'D'];
+            
+            for (var j = 0; j < qData.options.length; j++) {
+                (function(index) {
+                    var btn = document.createElement('button');
+                    btn.className = 'answer-btn';
+                    btn.setAttribute('data-letter', letters[index]);
+                    btn.innerText = qData.options[index];
+                    btn.onclick = function() { checkAnswer(index, btn); };
+                    container.appendChild(btn);
+                })(j);
+            }
+        } catch (error) {
+            document.getElementById('question-field').innerHTML = "حدث خطأ بسيط، الرجاء إعادة فتح الملف.";
+        }
+    }
+
+    function checkAnswer(selectedIndex, button) {
+        var correctIndex = questions[currentLevel].correct;
+        var allButtons = document.querySelectorAll('.answer-btn');
+        
+        for (var i = 0; i < allButtons.length; i++) {
+            allButtons[i].disabled = true;
+        }
+
+        if (selectedIndex === correctIndex) {
+            button.style.background = "#00cc66";
+            button.style.boxShadow = "0 0 15px #00cc66";
+            button.style.borderColor = "#00cc66";
+            
+            setTimeout(function() {
+                currentLevel++;
+                loadQuestion();
+            }, 1200);
+        } else {
+            button.style.background = "#ff3333";
+            button.style.boxShadow = "0 0 15px #ff3333";
+            button.style.borderColor = "#ff3333";
+            
+            setTimeout(function() {
+                alert("للأسف إجابة خاطئة! حاول مجدداً لتنقذ مستواك الدراسي.");
+                for (var j = 0; j < allButtons.length; j++) {
+                    allButtons[j].disabled = false;
+                }
+                button.style.background = "";
+                button.style.boxShadow = "";
+                button.style.borderColor = "";
+            }, 500);
+        }
+    }
+
+    function use5050() {
+        var buttons = document.querySelectorAll('.answer-btn');
+        if(buttons.length === 0 || buttons[0].className.indexOf('start-btn') !== -1) return; // منع تشغيلها قبل بدء اللعبة
+
+        var correctIndex = questions[currentLevel].correct;
+        var removed = 0;
+        
+        for (var i = 0; i < buttons.length; i++) {
+            if (i !== correctIndex && removed < 2) {
+                buttons[i].style.visibility = 'hidden';
+                removed++;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
